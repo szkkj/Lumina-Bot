@@ -317,10 +317,10 @@ npm test
 Mais de 300 testes automatizados cobrem comandos, antis, economia, jogos, menus, mídia, pagamentos e o ciclo de conexão.
 
 ## Créditos
-(Raikken-Host)[https://painel.raikksn.com.br]
-(Raikken-Api)[https://api.raikken.com.br]
-(Sonik)[https://github.com/Irithell/sonik]
-(Sz)[https://wa.me/559292678251]
+(Raikken-Host)[https://painel.raikksn.com.br]<b>
+(Raikken-Api)[https://api.raikken.com.br]<b>
+(Sonik)[https://github.com/Irithell/sonik]<b>
+(Sz)[https://wa.me/559292678251]<b>
 
 <div align="center">
 
