@@ -175,6 +175,17 @@ Para detalhes de cada recurso, consulte a [referência completa](assets/docs/REF
 
 </details>
 
+<details>
+<summary><b>Agentes do WhatsApp Business</b></summary>
+
+<br/>
+
+- `agents` (só o dono) gerencia a atribuição de conversas a agentes: `agents list`, `agents assign <número|jid> [agente]`, `agents unassign <número|jid>`, `agents get <número|jid>` e `agents chats [agente]`.
+- O agente pode ser indicado por nome, número do dispositivo, id ou `me`. Use `id:<id>` para informar o id direto.
+- A lista de agentes e de atribuições vem dos eventos que o bot recebe, então mostra só o que foi criado ou alterado depois que ele ligou, e recomeça vazia a cada reinício.
+
+</details>
+
 ## Personalização quase total
 
 Na Lumina, quase tudo que o seu grupo enxerga pode ser mudado, sem tocar em código e, na maioria dos casos, sem reiniciar o bot.

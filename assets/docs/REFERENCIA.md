@@ -185,6 +185,18 @@ O bot liga para quem pede (ou para o grupo) e toca a música. Precisa de `ffmpeg
 
 O egg e a imagem prontos ficam com quem hospeda o bot. No container, a pasta do cliente contém `config/`, `data/` e `.auth/`; faça backup dessas pastas.
 
+## Agentes do WhatsApp Business (dono)
+
+`agents` (alias `agentes`) gerencia a atribuição de conversas a agentes da conta Business. Só o dono usa, e sem subcomando ele roda `list`.
+
+- `agents list`: agentes conhecidos, em JSON.
+- `agents assign <número|jid> [agente]`: atribui o chat. Sem agente, usa `me` (o próprio dispositivo do bot).
+- `agents unassign <número|jid>`: remove a atribuição.
+- `agents get <número|jid>`: mostra quem atende o chat.
+- `agents chats [agente]`: lista os chats atribuídos, de todos ou de um agente.
+- O agente aceita nome, número do dispositivo, id ou `me`. Com `id:<id>` o id é usado direto, sem consultar a lista.
+- O bot só conhece os agentes e atribuições que mudaram depois que ele ligou, e a lista recomeça vazia a cada reinício. Para atribuir antes disso, use `id:<id>`.
+
 ## Manutenção do dono
 
 - `diagnostico`: testa texto, citação, menção, apagar mensagem, metadados do grupo, imagem, figurinha, nota de voz, download e leitura de privacidade. Não faz alterações reais (promover, remover, trocar perfil).
