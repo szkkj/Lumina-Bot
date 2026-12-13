@@ -208,16 +208,18 @@ O egg e a imagem prontos ficam com quem hospeda o bot. No container, a pasta do 
 - `seradm` e `sermembro`: o bot muda o cargo do dono no grupo.
 - Admins: `limitarcmd` (`limitarCmdMax` por `limitarCmdJanelaS`, padrão 5 por 60 s), `limpardb confirmar` (apaga a atividade de quem saiu), `limpar`.
 
-## VIP, aluguel e pagamentos (LivePix)
+VIP, aluguel e pagamentos (LivePix)
 
-Tudo é configurado em `config/config.json`:
+Tudo é configurado em config/config.json:
 
-- `livepix`: `clientId`, `clientSecret`, `webhookSecret` (opcional, valida a assinatura HMAC), `webhookPort` (0 desliga o webhook; o endpoint é `POST /webhook/livepix`), `redirectUrl`, `pollSegundos` e `expiraMin`.
-- `precos.vip` e `precos.aluguel`: planos no formato `"30d": 3000` (centavos). Só planos listados ficam à venda.
-- `aluguel.exigir`: quando `true`, grupos sem aluguel ativo ficam bloqueados (`bangp`) e o aluguel libera e bloqueia o grupo automaticamente. `aluguel.sairAoExpirar` faz o bot sair do grupo ao vencer.
-- `raikken`: `baseUrl` e `key` da Raikken API.
+• livepix: clientId, clientSecret, webhookSecret (opcional: a LivePix não documenta assinatura, então o bot só confere o HMAC quando o cabeçalho x-livepix-signature ou x-signature vem na chamada; a segurança real é o bot reconsultar a LivePix antes de confirmar, e por isso uma chamada falsa não libera nada), webhookPort (número fixo; 0, o padrão, usa a porta do servidor no painel quando a LivePix está configurada; -1 desliga o webhook; o endpoint é POST /webhook/livepix, em HTTP, então a LivePix precisa chegar nele por um proxy com HTTPS), redirectUrl (página https para onde o cliente volta depois de pagar, por exemplo https://wa.me/<número do bot>; não é o webhook), pollSegundos e expiraMin.
+• precos.vip e precos.aluguel: planos no formato "30d": 3000 (centavos). Só planos listados ficam à venda.
+• aluguel.exigir: quando true, grupos sem aluguel ativo ficam bloqueados (bangp) e o aluguel libera e bloqueia o grupo automaticamente. aluguel.sairAoExpirar faz o bot sair do grupo ao vencer.
+• raikken: baseUrl e key da Raikken API.
 
-Sem o webhook, a confirmação é feita por consulta periódica (polling) à LivePix.
+O webhook se cadastra na seção Webhooks do painel de desenvolvedor da LivePix (a seção Redirecionamentos é só para o login OAuth). Sem o webhook, a confirmação é feita por consulta periódica (polling) à LivePix. Um pagamento conta como pago quando a LivePix o devolve com status pago ou com comprovante (proof).
+
+Comandos de membro: servip, meuvip, alugarbot, validade. Comandos do dono: addvip, rmvip, listvip, aluguel, addaluguel, rmaluguel, listaluguel, pagamentos, simi*, listargrupos, entrar, totalcmd.
 
 Comandos de membro: `servip`, `meuvip`, `alugarbot`, `validade`. Comandos do dono: `addvip`, `rmvip`, `listvip`, `aluguel`, `addaluguel`, `rmaluguel`, `listaluguel`, `pagamentos`, `simi*`, `listargrupos`, `entrar`, `totalcmd`.
 
