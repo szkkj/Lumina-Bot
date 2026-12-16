@@ -6,7 +6,7 @@
 
 <br/>
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0.0-8b5cf6?style=for-the-badge)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-1.2.0-8b5cf6?style=for-the-badge)
 ![Node](https://img.shields.io/badge/node-%E2%89%A5%2020.9-3c873a?style=for-the-badge&logo=node.js&logoColor=white)
 ![ESM](https://img.shields.io/badge/m%C3%B3dulos-ESM-f7df1e?style=for-the-badge&logo=javascript&logoColor=black)
 ![zapo-js](https://img.shields.io/badge/motor-zapo--js-25d366?style=for-the-badge&logo=whatsapp&logoColor=white)

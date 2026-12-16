@@ -1,4 +1,4 @@
-# Lumina v1.0.0: referência completa
+# Lumina v1.2.0: referência completa
 
 Bot de WhatsApp com comandos para grupos: moderação, brincadeiras, jogos, figurinhas, downloads, VIP e muito mais.
 
@@ -219,9 +219,18 @@ Tudo é configurado em config/config.json:
 
 O webhook se cadastra na seção Webhooks do painel de desenvolvedor da LivePix (a seção Redirecionamentos é só para o login OAuth). Sem o webhook, a confirmação é feita por consulta periódica (polling) à LivePix. Um pagamento conta como pago quando a LivePix o devolve com status pago ou com comprovante (proof).
 
-Comandos de membro: servip, meuvip, alugarbot, validade. Comandos do dono: addvip, rmvip, listvip, aluguel, addaluguel, rmaluguel, listaluguel, pagamentos, simi*, listargrupos, entrar, totalcmd.
-
 Comandos de membro: `servip`, `meuvip`, `alugarbot`, `validade`. Comandos do dono: `addvip`, `rmvip`, `listvip`, `aluguel`, `addaluguel`, `rmaluguel`, `listaluguel`, `pagamentos`, `simi*`, `listargrupos`, `entrar`, `totalcmd`.
+
+## Comandos VIP
+
+O dono pode tornar comandos de membro exclusivos para VIPs:
+
+- `addcmdvip <comando> [outros]`: torna o comando exclusivo para VIPs. Aceita vários de uma vez, aliases e o prefixo digitado.
+- `rmcmdvip <comando> [outros]`: libera o comando de novo. `rmcmdvip tudo` limpa a lista inteira.
+- `listcmdvip`: mostra os comandos VIP agrupados por categoria, com data e autor.
+- `menuvip`: menu aberto a todos, com os comandos VIP agrupados pela categoria original.
+
+A lista fica em `data/cmdvip.json` e o bot relê o arquivo quando ele muda. Só comandos de membro podem virar VIP: ficam de fora os comandos da categoria VIP (`servip` e `meuvip`), os menus e os comandos com `semAluguel`. O comando VIP sai da categoria original e aparece na seção VIP do `menugeral` e do menu interativo.
 
 ## Raikken API (comandos de membro)
 
